@@ -10,20 +10,7 @@ class LoginPage {
     await this.page.waitForSelector(loginPageLocators.usernameField, { timeout: 60000 });
   }
 
-//   async enterCredentials(username, password) {
-//     await this.page.fill(loginPageLocators.usernameField, username.trim());
-//     await this.page.fill(loginPageLocators.passwordField, password.trim());
 
-//   }
-
-// async clickLogin() {
-//   await this.page.waitForSelector(loginPageLocators.loginButton, { state: 'attached' });
-
-//   await this.page.evaluate((selector) => {
-//     const btn = document.querySelector(selector.replace('xpath=', ''));
-//     btn.form.submit();
-//   }, loginPageLocators.loginButton);
-// }
 
 async enterCredentials(username, password) {
   await this.page.click(loginPageLocators.usernameField);

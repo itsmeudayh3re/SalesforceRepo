@@ -1,14 +1,3 @@
-// require('dotenv').config();
-// const { Given, When, Then, setDefaultTimeout } = require('@cucumber/cucumber');
-// setDefaultTimeout(60 * 1000); // ✅ 60 seconds
-// const { expect } = require('@playwright/test');
-// const { configDotenv } = require('dotenv');
-// const testData = require('../utils/testData');
-// const test = require('node:test');
-// const loginPage = require('../locators/loginPage');
-// const LoginPage = require('../pages/LoginPage');
-// this.loginPage = new LoginPage(this.page);
-// const env = require('../utils/testData');
 
 require('dotenv').config({ override: true });
 
@@ -27,8 +16,6 @@ Given('user navigates to FCMS login page', async function () {
 
 When('user enters valid username and password', async function () {
   await this.loginPage.enterCredentials(env.username, env.password);
-  console.log('ENV USERNAME:', env.username);
-  console.log('ENV PASSWORD:', env.password);
 });
 
 When('user clicks on login button', async function () {
@@ -56,4 +43,3 @@ Then('user should see an error message', async function () {
   const errorMessage = await this.loginPage.getErrorMessage();
   expect(errorMessage).toContain('Your login attempt has failed');
 });
-

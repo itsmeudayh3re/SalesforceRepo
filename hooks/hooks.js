@@ -4,13 +4,6 @@ const { allure } = require('allure-cucumberjs');
 
 setDefaultTimeout(60 * 1000);
 
-// Before(async function () {
-//   this.browser = await chromium.launch({ headless: false, args: ['--start-maximized'], slowMo: 300 });
-//   this.context = await this.browser.newContext();
-//   this.page = await this.context.newPage();
-//   this.page.setDefaultTimeout(60000);
-// });
-
 Before(async function () {
   this.browser = await chromium.launch({
     headless: false,
